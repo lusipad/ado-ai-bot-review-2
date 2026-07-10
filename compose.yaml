@@ -1,0 +1,17 @@
+services:
+  ai-review-bot:
+    build:
+      context: .
+    env_file:
+      - .env
+    environment:
+      AI_REVIEW_DATA_DIR: /app/data
+      AI_REVIEW_LISTEN_HOST: 0.0.0.0
+    ports:
+      - "${AI_REVIEW_LISTEN_PORT:-8080}:${AI_REVIEW_LISTEN_PORT:-8080}"
+    volumes:
+      - ai-review-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  ai-review-data:
